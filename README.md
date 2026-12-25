@@ -26,8 +26,8 @@ to the hostname). In Docker the compose uses `pid: host` and read-only host
 
 | Path | What belongs there |
 |---|---|
-| `index.js` | The whole server: `/health`, `/api/build`, static `public/`, and `/api/stats` (gathers the `systeminformation` calls, filters disks and interfaces, shapes the JSON) |
-| `public/index.html` | The whole client: inline CSS and JS, polls `/api/stats` every 3 s and renders fixed cards |
+| `index.js` | The whole server: `/health`, `/api/build`, the kit's safety headers, the page with the kit's tokens and theme boot put in at its `<!-- octopus-kit -->` marker, static `public/`, and `/api/stats` (gathers the `systeminformation` calls, filters disks and interfaces, shapes the JSON) |
+| `public/index.html` | The whole client: inline CSS and JS (colours from the kit's dash alias sheet, `data-app="dash"`), polls `/api/stats` every 3 s and renders fixed cards |
 | `public/favicon.svg` | Icon |
 | `build.js` | Build stamp, a hash of the shipped files including `public/index.html` |
 | `Dockerfile`, `docker-compose.yml` | Container build and stack (port, env, host mounts) |
