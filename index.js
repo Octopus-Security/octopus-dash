@@ -3,6 +3,7 @@
 const express = require('express');
 const si = require('systeminformation');
 const path = require('path');
+const fs = require('fs');
 const { BUILD, STARTED_AT } = require('./build');
 
 const app = express();
@@ -23,6 +24,33 @@ app.get('/api/build', (_req, res) => res.json({
   build: BUILD,
   startedAt: STARTED_AT,
 }));
+
+// Safety headers on every answer (the kit's set: nosniff, no framing, same-origin referrer, a narrow
+// permissions policy). The page is viewed on a private network, but a browser there still honours them.
+app.disable('x-powered-by');
+let kit = null;
+try { kit = require('octopus-kit/server'); } catch { /* kit missing: unthemed, no extra headers */ }
+if (kit) app.use(kit.secureHeaders());
+
+// The suite look. The page carries its CSS and JS inline (no asset URL for a cache to hold stale), so the
+// kit's tokens, accents and dash alias sheet, and its theme boot, are put into it here, once, at the
+// <!-- octopus-kit --> marker. The page then follows the suite's light/dark choice and the Dash accent.
+// Without the kit the marker stays a comment and the page is unthemed.
+const PAGE = path.join(__dirname, 'public', 'index.html');
+function kitHead() {
+  if (!kit) return '';
+  const dir = path.dirname(require.resolve('octopus-kit/package.json'));
+  const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
+  // accents.css carries every app's accent, one rule per line; this page needs only Dash's.
+  const accents = read('tokens/accents.css').split('\n')
+    .filter(l => l.includes('[data-app="dash"]') || /^@media|^\}/.test(l.trim())).join('\n');
+  const css = [read('tokens/tokens.css'), accents, read('tokens/aliases/dash.css')].join('\n');
+  const boot = require('octopus-kit/tokens/theme-boot.cjs').source;
+  return `<script>${boot}</script>\n  <style>${css}</style>`;
+}
+let page = null;
+try { page = fs.readFileSync(PAGE, 'utf8').replace('<!-- octopus-kit -->', kitHead()); } catch { /* served by static below */ }
+if (page) app.get(['/', '/index.html'], (_req, res) => res.type('html').send(page));
 
 app.use(express.static(path.join(__dirname, 'public')));
 
