@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "express": "^4.19.2",
-    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/3eaf5b95ca3930280a9989e10b82629e328513bf",
+    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/cc435bd496a5c27fb912b7bee8f75b78b298f2f2",
     "systeminformation": "^5.23.5"
   }
 }
