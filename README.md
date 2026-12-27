@@ -9,6 +9,24 @@ is no database and no accounts: it reports the host it is on and nothing else.
 `PLAN.md` is a design for a multi-host, configurable version; **none of it is
 built yet**.
 
+## Using it
+
+1. **Open the dashboard.**
+    1. On a computer or phone on the same private network, open the dashboard's address in a browser.
+    2. The device's name shows at the top left, with its system, processor type and hostname under it.
+    3. The readings update by themselves every 3 seconds. There is nothing to press.
+2. **Read the cards.**
+    1. **CPU** shows how busy the processor is, and how many threads it has.
+    2. **Memory** shows how much RAM is in use, out of the total.
+    3. **Uptime** shows how long the device has been running since it last started.
+    4. **Storage** has one bar per disk, with space used out of the total.
+    5. **Network** lists each connection and its address. **TS** beside an address means it is a Tailscale address.
+    6. **CPU Temp** shows the processor temperature with **Cool**, **Warm** or **Hot**. A dash means the device gives no temperature reading, which is common and not a fault.
+3. **Know when to look closer.**
+    1. A bar under 60% is the calm colour, 60 to 84% is the middle colour, and 85% or more is the warning colour.
+    2. **CPU Temp** turns to **Warm** at 60 °C and **Hot** at 75 °C.
+    3. If a card says **Error:**, the page could not reach the device's readings. Check the device is on and reload the page.
+
 ## Run it
 
 ```sh
